@@ -51,7 +51,8 @@ CP=cp
 CCADMIN=CCadmin
 RANLIB=ranlib
 FW_HEX=dist/default/production/fw.production.hex
-IPE_CMD=/opt/microchip/mplabx/v6.00/mplab_platform/mplab_ipe/ipecmd.sh
+IPE_DIR=/opt/microchip/mplabx/v6.20/mplab_platform/mplab_ipe
+IPE_CMD=./ipecmd.sh
 #MP_EXTRA_CC_PRE=-DHW_V6_188002
 MP_EXTRA_CC_PRE=-DHW_V8_180207
 
@@ -110,9 +111,10 @@ help: .help-post
 .help-post: .help-impl
 # Add your post 'help' code here...
 
-
+FW_ABS_PATH:=$(realpath ${FW_HEX})
 flash: ${FW_HEX}
-	${IPE_CMD} -OL -TPPK3 -M -P16LF1847 -F${FW_HEX} # -W3.0
+	cd ${IPE_DIR}; \
+	${IPE_CMD} -OL -TPPK3 -M -P16LF1847 -F${FW_ABS_PATH} # -W3.0
 
 # include project implementation makefile
 include nbproject/Makefile-impl.mk
